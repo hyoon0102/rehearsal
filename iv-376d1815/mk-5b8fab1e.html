@@ -6797,23 +6797,23 @@ try{if(typeof render==='function')render()}catch{}})(window);
 })(window);
 </script><script>
 /* 전사 복구 패치 (2026-11-30)
-   1) 안드로이드 크롬: 녹화가 마이크를 잡고 있으면 음성 인식이 0글자가 됨
+   1) 안드로이드·아이패드·아이폰: 녹화가 마이크를 잡고 있으면 음성 인식이 0글자가 됨
       → 녹화는 화면만, 마이크는 음성 인식에게 양보 (안드로이드에서만)
    2) 선생님 시트 '방식' 칸에 기기·브라우저 표시 (예: 영상 · 안드로이드·크롬)
    3) 전사가 0글자면 바로 큰 입력창을 띄워서 다시 말하거나 써서 보내게 함 */
 (function(root){
  if(root.__srfix2)return;root.__srfix2=1;
  const UA=navigator.userAgent||'';
- const android=/Android/i.test(UA),ios=/iPhone|iPad|iPod/i.test(UA);
+ const android=/Android/i.test(UA),ipad=/iPad/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),ios=ipad||/iPhone|iPod/i.test(UA);
  const inApp=/KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(inapp|Line\/|DaumApps|everytimeApp|BAND\//i.test(UA);
  const SR=root.SpeechRecognition||root.webkitSpeechRecognition;
- const os=android?'안드로이드':ios?'아이폰':/Windows/.test(UA)?'PC':/Macintosh/.test(UA)?'맥':'기타';
+ const os=android?'안드로이드':ipad?'아이패드':ios?'아이폰':/Windows/.test(UA)?'PC':/Macintosh/.test(UA)?'맥':'기타';
  const br=inApp?'앱안':/SamsungBrowser/.test(UA)?'삼성인터넷':/Whale/.test(UA)?'웨일':/Edg\//.test(UA)?'엣지':/CriOS|Chrome/.test(UA)?'크롬':/Safari/.test(UA)?'사파리':'기타';
  const DEV=os+'·'+br+(SR?'':'·인식불가');
 
- /* 1) 안드로이드: 마이크를 음성 인식에 양보 */
+ /* 1) 안드로이드·아이폰·아이패드: 마이크를 음성 인식에 양보 */
  const md=navigator.mediaDevices;
- if(android&&SR&&md&&md.getUserMedia&&!md.__srfix){md.__srfix=1;
+ if((android||ios)&&SR&&md&&md.getUserMedia&&!md.__srfix){md.__srfix=1;
   const orig=md.getUserMedia.bind(md);
   md.getUserMedia=async function(c){
    if(!c||!c.audio)return orig(c);
@@ -6871,7 +6871,7 @@ try{if(typeof render==='function')render()}catch{}})(window);
    const R=new SR();R.lang='ko-KR';R.interimResults=true;R.continuous=!android;R.maxAlternatives=1;
    const base=ta.value.trim()?ta.value.trim()+' ':'';let fin='';live={R,on:true};
    R.onresult=ev=>{let it='';for(let i=ev.resultIndex;i<ev.results.length;i++){const t=ev.results[i][0].transcript;if(ev.results[i].isFinal)fin+=t+' ';else it+=t}ta.value=(base+fin+it).replace(/\s+/g,' ').trim()};
-   R.onerror=ev=>{out.textContent=ev.error==='not-allowed'?'마이크 권한을 허용해 주세요. (주소창 왼쪽 자물쇠 → 마이크 허용)':ev.error==='no-speech'?'소리가 안 들렸어요. 다시 눌러 말해 주세요.':'인식이 끊겼어요. 다시 누르거나 키보드 🎤를 써 주세요.'};
+   R.onerror=ev=>{out.textContent=ev.error==='not-allowed'?'마이크 권한을 허용해 주세요. (주소창 왼쪽 자물쇠 → 마이크 허용)':ev.error==='service-not-allowed'?(ios?'설정 → 일반 → 키보드 → 받아쓰기 켜기 후 다시 눌러 주세요.':'음성 인식이 막혀 있어요. 키보드 🎤를 써 주세요.'):ev.error==='no-speech'?'소리가 안 들렸어요. 다시 눌러 말해 주세요.':'인식이 끊겼어요. 다시 누르거나 키보드 🎤를 써 주세요.'};
    R.onend=()=>{if(live&&live.on&&android){try{R.start();return}catch{}}if(live)live.on=false;m.classList.remove('rec');m.textContent='🎙 다시 말하기'};
    try{R.start();m.classList.add('rec');m.textContent='■ 그만 말하기';out.textContent='듣고 있어요. 다 말하면 [그만 말하기]를 누르세요.'}catch{out.textContent='음성 인식을 시작하지 못했어요. 키보드 🎤를 써 주세요.'}
    return}
