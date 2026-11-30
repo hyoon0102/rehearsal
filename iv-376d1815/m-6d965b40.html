@@ -6656,7 +6656,7 @@ JSZip 3.10.1 (jszip.js), MIT or GPLv3 dual license; used under MIT. Copyright St
  addEventListener('pagehide',()=>sync());
 })(window);
 /* 확장 스크립트가 늦게 로드되므로 한 번 다시 그린다 · 학생 전용판은 학생을 저장 */
-(function(root){try{const L=root.InterviewLocalStudents||[],k='ilab27-interview-2027:student';if(L.length===1&&!localStorage.getItem(k))localStorage.setItem(k,L[0].id)}catch{}
+(function(root){try{const L=root.InterviewLocalStudents||[],k='ilab27-interview-2027:student';if(L.length===1&&localStorage.getItem(k)!==L[0].id)localStorage.setItem(k,L[0].id)}catch{}
 try{if(typeof render==='function')render()}catch{}})(window);
 
 /* 전사 보완: 서버 없이도 답변이 반드시 글이 되도록
@@ -6806,7 +6806,7 @@ try{if(typeof render==='function')render()}catch{}})(window);
  const android=/Android/i.test(UA),ipad=/iPad/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),ios=ipad||/iPhone|iPod/i.test(UA);
  const inApp=/KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(inapp|Line\/|DaumApps|everytimeApp|BAND\//i.test(UA);
  const SR=root.SpeechRecognition||root.webkitSpeechRecognition;
- const os=android?'안드로이드':ipad?'아이패드':ios?'아이폰':/Windows/.test(UA)?'PC':/Macintosh/.test(UA)?'맥':'기타';
+ const os=android?'안드로이드':ipad?'아이패드':ios?'아이폰':/CrOS/.test(UA)?'크롬북':/Windows/.test(UA)?'PC':/Macintosh/.test(UA)?'맥':'기타';
  const br=inApp?'앱안':/SamsungBrowser/.test(UA)?'삼성인터넷':/Whale/.test(UA)?'웨일':/Edg\//.test(UA)?'엣지':/CriOS|Chrome/.test(UA)?'크롬':/Safari/.test(UA)?'사파리':'기타';
  const DEV=os+'·'+br+(SR?'':'·인식불가');
 

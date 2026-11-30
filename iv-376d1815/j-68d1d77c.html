@@ -7750,7 +7750,7 @@ try{if(typeof render==='function')render()}catch{}})(window);
  const android=/Android/i.test(UA),ipad=/iPad/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),ios=ipad||/iPhone|iPod/i.test(UA);
  const inApp=/KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(inapp|Line\/|DaumApps|everytimeApp|BAND\//i.test(UA);
  const SR=root.SpeechRecognition||root.webkitSpeechRecognition;
- const os=android?'안드로이드':ipad?'아이패드':ios?'아이폰':/Windows/.test(UA)?'PC':/Macintosh/.test(UA)?'맥':'기타';
+ const os=android?'안드로이드':ipad?'아이패드':ios?'아이폰':/CrOS/.test(UA)?'크롬북':/Windows/.test(UA)?'PC':/Macintosh/.test(UA)?'맥':'기타';
  const br=inApp?'앱안':/SamsungBrowser/.test(UA)?'삼성인터넷':/Whale/.test(UA)?'웨일':/Edg\//.test(UA)?'엣지':/CriOS|Chrome/.test(UA)?'크롬':/Safari/.test(UA)?'사파리':'기타';
  const DEV=os+'·'+br+(SR?'':'·인식불가');
 
