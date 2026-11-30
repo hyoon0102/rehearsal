@@ -6794,4 +6794,100 @@ try{if(typeof render==='function')render()}catch{}})(window);
    tried.add(r.id);fn(r.id).then(()=>{if(r.feedback){try{toast('AI 피드백이 도착했어요. 리포트에서 확인하세요.')}catch{}}})}
  },2500);
 })(window);
-</script></body></html>
+</script><script>
+/* 전사 복구 패치 (2026-11-30)
+   1) 안드로이드 크롬: 녹화가 마이크를 잡고 있으면 음성 인식이 0글자가 됨
+      → 녹화는 화면만, 마이크는 음성 인식에게 양보 (안드로이드에서만)
+   2) 선생님 시트 '방식' 칸에 기기·브라우저 표시 (예: 영상 · 안드로이드·크롬)
+   3) 전사가 0글자면 바로 큰 입력창을 띄워서 다시 말하거나 써서 보내게 함 */
+(function(root){
+ if(root.__srfix2)return;root.__srfix2=1;
+ const UA=navigator.userAgent||'';
+ const android=/Android/i.test(UA),ios=/iPhone|iPad|iPod/i.test(UA);
+ const inApp=/KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(inapp|Line\/|DaumApps|everytimeApp|BAND\//i.test(UA);
+ const SR=root.SpeechRecognition||root.webkitSpeechRecognition;
+ const os=android?'안드로이드':ios?'아이폰':/Windows/.test(UA)?'PC':/Macintosh/.test(UA)?'맥':'기타';
+ const br=inApp?'앱안':/SamsungBrowser/.test(UA)?'삼성인터넷':/Whale/.test(UA)?'웨일':/Edg\//.test(UA)?'엣지':/CriOS|Chrome/.test(UA)?'크롬':/Safari/.test(UA)?'사파리':'기타';
+ const DEV=os+'·'+br+(SR?'':'·인식불가');
+
+ /* 1) 안드로이드: 마이크를 음성 인식에 양보 */
+ const md=navigator.mediaDevices;
+ if(android&&SR&&md&&md.getUserMedia&&!md.__srfix){md.__srfix=1;
+  const orig=md.getUserMedia.bind(md);
+  md.getUserMedia=async function(c){
+   if(!c||!c.audio)return orig(c);
+   const s=c.video?await orig({video:c.video,audio:false}):new MediaStream();
+   try{const C=root.AudioContext||root.webkitAudioContext,ctx=new C(),d=ctx.createMediaStreamDestination(),o=ctx.createOscillator(),g=ctx.createGain();
+    g.gain.value=0;o.connect(g);g.connect(d);o.start();
+    const t=d.stream.getAudioTracks()[0],st=t.stop.bind(t);
+    t.stop=()=>{st();try{o.stop();ctx.close()}catch{}};s.addTrack(t)}catch{}
+   return s}}
+
+ /* 2) 시트 전송 행에 기기 표시 (13칸 유지: '방식' 칸 뒤에 붙임) */
+ const of=root.fetch.bind(root);
+ root.fetch=function(u,o){
+  try{if(typeof u==='string'&&/script\.google\.com\/macros/.test(u)&&o&&typeof o.body==='string'&&o.body.indexOf('"rows"')>=0){
+   const b=JSON.parse(o.body);
+   if(Array.isArray(b.rows)&&b.rows.every(r=>Array.isArray(r)&&r.length===13)){
+    b.rows.forEach(r=>{if(String(r[10]).indexOf('·')<0)r[10]=r[10]+' · '+DEV});
+    o={...o,body:JSON.stringify(b)}}}}catch{}
+  return of(u,o)};
+
+ /* 3) 0글자 전사 → 바로 입력창 */
+ const RECS=()=>{try{return state.records||[]}catch{return []}};
+ const done=new Set();let open=null,live=null;
+ const css=`.sx-back{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.sx-card{background:#fff;color:#1d1d1f;width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:20px 18px 22px;box-shadow:0 -6px 30px rgba(0,0,0,.25);font-size:16px}
+@media(min-width:700px){.sx-back{align-items:center}.sx-card{border-radius:14px}}
+.sx-card h3{margin:0 0 6px;font-size:20px;font-weight:800}.sx-card p{margin:0 0 12px;color:#515154;line-height:1.5}
+.sx-q{background:#f5f5f7;border-left:3px solid #0071e3;padding:8px 10px;border-radius:8px;margin-bottom:12px;font-size:14px;color:#1d1d1f}
+.sx-card textarea{width:100%;min-height:150px;box-sizing:border-box;border:1px solid #d2d2d7;border-radius:10px;padding:12px;font-size:16px;line-height:1.5;font-family:inherit}
+.sx-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.sx-row button{flex:1;min-width:140px;border-radius:999px;padding:13px 14px;font-size:15px;font-weight:800;border:1px solid #d2d2d7;background:#fff;color:#1d1d1f}
+.sx-row .pri{background:#1d1d1f;color:#fff;border-color:#1d1d1f}.sx-row .rec{background:#ff3b30;color:#fff;border-color:#ff3b30}
+.sx-st{min-height:20px;margin-top:8px;font-size:14px;color:#515154}.sx-later{background:none!important;border:0!important;color:#86868b!important;flex:0 0 auto!important;min-width:0!important}`;
+ const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+ const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const empty=r=>!String(r.transcript||r.liveTranscript||r.note||'').trim();
+ function stopMic(){if(!live)return;try{live.R.stop()}catch{}live.on=false}
+ function close(){stopMic();open?.remove();open=null}
+ function show(r){if(open)return;done.add(r.id);
+  const d=document.createElement('div');d.className='sx-back';
+  d.innerHTML=`<div class="sx-card" role="dialog" aria-modal="true"><h3>방금 답변이 글로 안 바뀌었어요</h3>
+   <p>한 번 더 말하거나, 키보드의 🎤 음성 입력 또는 직접 입력으로 남겨 주세요. 저장하면 선생님 시트에 그대로 들어가요.</p>
+   <div class="sx-q">${esc(r.question)}</div>
+   <textarea data-sx-text placeholder="여기에 답변이 적혀요"></textarea>
+   <div class="sx-row">${SR&&!inApp?'<button type="button" data-sx-mic>🎙 다시 말하기</button>':''}<button type="button" class="pri" data-sx-save>저장하고 보내기</button></div>
+   <div class="sx-row"><button type="button" class="sx-later" data-sx-later>나중에 할게요</button></div>
+   <div class="sx-st" data-sx-st></div></div>`;
+  d.dataset.id=r.id;document.body.appendChild(d);open=d}
+ document.addEventListener('click',e=>{
+  if(!open||!open.contains(e.target))return;
+  const ta=open.querySelector('[data-sx-text]'),out=open.querySelector('[data-sx-st]');
+  if(e.target.closest('[data-sx-later]')){e.preventDefault();close();return}
+  const m=e.target.closest('[data-sx-mic]');
+  if(m){e.preventDefault();
+   if(live&&live.on){stopMic();m.classList.remove('rec');m.textContent='🎙 다시 말하기';out.textContent='멈췄어요. 확인하고 저장을 눌러 주세요.';return}
+   const R=new SR();R.lang='ko-KR';R.interimResults=true;R.continuous=!android;R.maxAlternatives=1;
+   const base=ta.value.trim()?ta.value.trim()+' ':'';let fin='';live={R,on:true};
+   R.onresult=ev=>{let it='';for(let i=ev.resultIndex;i<ev.results.length;i++){const t=ev.results[i][0].transcript;if(ev.results[i].isFinal)fin+=t+' ';else it+=t}ta.value=(base+fin+it).replace(/\s+/g,' ').trim()};
+   R.onerror=ev=>{out.textContent=ev.error==='not-allowed'?'마이크 권한을 허용해 주세요. (주소창 왼쪽 자물쇠 → 마이크 허용)':ev.error==='no-speech'?'소리가 안 들렸어요. 다시 눌러 말해 주세요.':'인식이 끊겼어요. 다시 누르거나 키보드 🎤를 써 주세요.'};
+   R.onend=()=>{if(live&&live.on&&android){try{R.start();return}catch{}}if(live)live.on=false;m.classList.remove('rec');m.textContent='🎙 다시 말하기'};
+   try{R.start();m.classList.add('rec');m.textContent='■ 그만 말하기';out.textContent='듣고 있어요. 다 말하면 [그만 말하기]를 누르세요.'}catch{out.textContent='음성 인식을 시작하지 못했어요. 키보드 🎤를 써 주세요.'}
+   return}
+  if(e.target.closest('[data-sx-save]')){e.preventDefault();stopMic();
+   const t=ta.value.trim();if(t.length<5){out.textContent='답변을 조금 더 적어 주세요.';ta.focus();return}
+   const r=RECS().find(x=>x.id===open.dataset.id);if(!r){close();return}
+   r.transcript=t;r.autoTranscript=t;r.sttState='done';r.sttError='';r.sttModel='manual-or-browser';
+   try{save()}catch{}try{refreshReport(r)}catch{try{render()}catch{}}
+   try{root.SheetSync&&root.SheetSync.sync()}catch{}
+   try{if(typeof evaluateRecord==='function')evaluateRecord(r.id)}catch{}
+   close();try{toast('저장했어요. 선생님 시트로 보냈어요.')}catch{}}
+ },true);
+ setInterval(()=>{if(open)return;
+  const now=Date.now();
+  const r=RECS().filter(x=>x.capture!=='text'&&x.sttState==='error'&&empty(x)&&!done.has(x.id)&&now-new Date(x.date)<10*60e3)
+   .sort((a,b)=>new Date(b.date)-new Date(a.date))[0];
+  if(r)show(r)},1500);
+})(window);
+</script>
+</body></html>
