@@ -967,15 +967,17 @@ function ensureStarter(silent){const valid=Object.keys(S.owned).filter(r=>MONS[r
 
 /* ---------- MATH (빈칸형 포함, 너무 쉬운 문제 제외) ---------- */
 function mathQ(){const t=Math.random(),bl='<span class="bl">?</span>';let a,b,c2,ans,html;
-  const mkAdd=()=>{const s=11+rnd(8);const lo=Math.max(2,s-9),hi=Math.min(9,s-2);a=lo+rnd(hi-lo+1);b=s-a;return s};
-  const mkSub=()=>{const m2=11+rnd(8);const lo=Math.max(2,m2-9);const r=lo+rnd(9-lo+1);return[m2,m2-r,r]};
-  if(t<.25){c2=mkAdd();ans=c2;html=`${a} + ${b} = ${bl}`}
-  else if(t<.45){c2=mkAdd();ans=b;html=`${a} + ${bl} = ${c2}`}
-  else if(t<.6){c2=mkAdd();ans=a;html=`${bl} + ${b} = ${c2}`}
-  else if(t<.8){const[m2,b2,r]=mkSub();ans=r;html=`${m2} − ${b2} = ${bl}`}
-  else if(t<.93){const[m2,b2,r]=mkSub();ans=b2;html=`${m2} − ${bl} = ${r}`}
-  else{const[m2,b2,r]=mkSub();ans=m2;html=`${bl} − ${b2} = ${r}`}
-  const vals=new Set([ans]);let g=0;while(vals.size<4&&g++<200){const v=ans+(Math.random()<.5?1:-1)*(1+rnd(4));if(v>=1)vals.add(v)}
+  const mkA1=()=>{a=10+rnd(80);b=2+rnd(8);return a+b};
+  const mkA2=()=>{a=10+rnd(70);const mx=Math.min(89,99-a);b=10+rnd(mx-9);return a+b};
+  const mkS1=()=>{const m2=11+rnd(88);const s=2+rnd(8);return[m2,s,m2-s]};
+  if(t<.2){c2=mkA1();ans=c2;html=`${a} + ${b} = ${bl}`}
+  else if(t<.3){c2=mkA1();ans=b;html=`${a} + ${bl} = ${c2}`}
+  else if(t<.5){c2=mkA2();ans=c2;html=`${a} + ${b} = ${bl}`}
+  else if(t<.6){c2=mkA2();ans=b;html=`${a} + ${bl} = ${c2}`}
+  else if(t<.8){const[m2,s,r]=mkS1();ans=r;html=`${m2} − ${s} = ${bl}`}
+  else if(t<.9){const[m2,s,r]=mkS1();ans=s;html=`${m2} − ${bl} = ${r}`}
+  else{const[m2,s,r]=mkS1();ans=m2;html=`${bl} − ${s} = ${r}`}
+  const vals=new Set([ans]);let g=0;while(vals.size<4&&g++<300){const st=pick([1,2,3,10]);const v=ans+(Math.random()<.5?1:-1)*st;if(v>=1)vals.add(v)}
   return{html,ans,opts:[...vals]}
 }
 /* 들이(물 채우기) 문제 — C-MEX 유형 */
