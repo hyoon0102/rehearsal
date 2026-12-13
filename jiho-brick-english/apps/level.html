@@ -19,7 +19,7 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 <script src="brick.js" defer></script>
 <script src="track.js"></script>
 <script src="ko.js"></script>
-<script>if(location.hash==="#embed")document.documentElement.classList.add("embed")</script>
+<script>if(/embed/.test(location.hash))document.documentElement.classList.add("embed")</script>
 </head>
 <body>
 <style>

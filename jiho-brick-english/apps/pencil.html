@@ -21,7 +21,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button
 <script src="brick.js" defer></script>
 <script src="track.js"></script>
 <script src="ko.js"></script>
-<script>if(location.hash==="#embed")document.documentElement.classList.add("embed")</script>
+<script>if(/embed/.test(location.hash))document.documentElement.classList.add("embed")</script>
 </head>
 <body>
 <style>
@@ -377,7 +377,12 @@ function vMom(){
  $('rs').onclick=()=>{const b=$('rs');if(b.dataset.c){S={items:{},days:{},perfect:0,rate:S.rate,kb:S.kb};save();vMom()}else{b.dataset.c=1;b.textContent='한 번 더 누르면 지워져요'}};
 }
 
-tab('home');
+if(/review/.test(location.hash)){
+ const J=window.JB?JB.load():{},look={};DAYS.forEach(d=>d.w.forEach(t=>{const o=split(t);look[o.w.toLowerCase()]=o.emo}));
+ const list=Object.entries(J.miss||{}).map(([w,n])=>[w,n-((J.hit||{})[w]||0)]).filter(x=>x[1]>0&&/^[a-z]+$/.test(x[0])).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([w])=>({w,emo:look[w]||'',kind:look[w]?'phon':'sight',day:0}));
+ if(list.length){document.querySelectorAll('#tabs .chip').forEach(c=>c.classList.toggle('on',c.dataset.t==='home'));runFlow({title:'오답 브릭 수리',steps:[{name:'자주 틀린 단어 다시 쓰기',type:'spell',list:shuffle(list)}],onEnd:r=>dayEnd(0,r)})}
+ else tab('home');
+}else tab('home');
 }
 </script>
 </body>

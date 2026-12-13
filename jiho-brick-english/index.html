@@ -92,8 +92,22 @@ main{max-width:1040px;margin:0 auto;padding:22px 16px 60px}
 .sub2{font-size:15px;margin:18px 0 4px}
 .goal{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:var(--sub);flex-wrap:wrap}
 .goal button{width:40px;height:40px;border-radius:8px;border:0;background:#f3f5f1;font-size:20px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.1)}
+.castle{background:#bfe1ff;border-radius:12px;padding:16px 14px 12px;position:relative;box-shadow:inset 0 -6px 0 rgba(0,0,0,.08),0 3px 0 rgba(0,0,0,.12)}
+.castle::before{content:"";position:absolute;left:16px;right:16px;top:-8px;height:9px;background:radial-gradient(ellipse at 50% 100%,#bfe1ff 0 9px,transparent 9.5px) 0 0/38px 9px repeat-x}
+#cv{width:100%;display:block}
+.cinfo{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:15px;margin-top:8px}
+.cinfo b{font-weight:400;font-size:20px}
+.fix{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:16px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2);margin-top:10px;min-height:44px}
+.rep{background:#1b1b1b;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:16px;box-shadow:inset 0 -4px 0 rgba(255,255,255,.15);margin-top:10px;min-height:44px}
+.repbox{display:none;margin-top:10px;white-space:pre-wrap;background:#f3f5f1;border-radius:10px;padding:12px;font-size:14px;line-height:1.6}
+.repbox.on{display:block}
+.rain{position:fixed;top:-40px;width:26px;height:18px;border-radius:4px;z-index:20;pointer-events:none;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2);animation:fall linear forwards}
+.rain::before{content:"";position:absolute;left:5px;top:-5px;width:16px;height:6px;border-radius:3px 3px 0 0;background:inherit}
+@keyframes fall{to{transform:translateY(110vh) rotate(var(--r))}}
 .paper{margin-top:26px;background:#fff8d6;border-left:6px solid var(--yellow);border-radius:10px;padding:12px 14px;font-size:15px}
 </style>
+<p class="lbl">지호의 브릭 성 <span style="font-size:14px;color:var(--sub)">— 맞힌 단어 하나 = 브릭 하나</span></p>
+<section class="castle stud"><canvas id="cv" aria-label="맞힌 단어로 쌓은 브릭 성"></canvas><div class="cinfo" id="cinfo"></div></section>
 <p class="lbl">브릭 고르기</p>
 <div class="tiles" id="tiles"></div>
 <p class="lbl">누적 기록</p>
@@ -141,7 +155,8 @@ function draw(){
   ['var(--blue)','2','이야기책 1권 끝까지','혼자 먼저 읽고, 막히면 눌러 듣기',m2],
   ['var(--green)','3',`단어 ${goal}개 맞히기 (${Math.min(T.ok,goal)}/${goal})`,'어느 앱에서 맞혀도 쌓여요',m3]
  ].map(r=>`<div><b style="background:${r[0]}">${r[1]}</b><div style="flex:1">${esc(r[2])}<br><span>${esc(r[3])}</span>${r[1]==='3'?`<div class="pb"><i style="width:${Math.min(100,T.ok/goal*100)}%"></i></div>`:''}</div><span class="ck">${r[4]?'✅':'⬜'}</span></div>`).join('')+(m1&&m2&&m3?'<div class="done">🏆 오늘 할 양 끝! 종이 워크시트 Day '+next+'로 마무리해요</div>':'');
- drawRec(J,goal);
+ drawRec(J,goal);drawCastle(J);
+ if(m1&&m2&&m3&&J.cel!==JB.today()){J.cel=JB.today();try{localStorage.setItem('jb',JSON.stringify(J))}catch(e){}rain()}
 }
 function drawRec(J,goal){
  const days=J.days||{},keys=Object.keys(days).sort();
@@ -155,15 +170,54 @@ function drawRec(J,goal){
  <p class="sub2">날짜별 기록 (초록 맞힘 · 빨강 틀림)</p>
  <div class="hist">${last.length?last.map(k=>{const x=days[k],n=x.ok+x.ng;return `<div class="hr"><span>${k.slice(5).replace('-','/')}${full(k)?' 🏆':''}</span><div class="bars" style="width:${Math.max(4,n/mx*100)}%"><i style="width:${n?x.ok/n*100:0}%;background:var(--green)"></i><i style="width:${n?x.ng/n*100:0}%;background:var(--red)"></i></div><span class="r">${x.ok}맞 · ${x.ng}틀${n?' · '+Math.round(x.ok/n*100)+'%':''}</span></div>`}).join(''):'<span style="color:var(--sub);font-size:14px">아직 기록이 없어요. 오늘 첫 브릭을 쌓아 봐요!</span>'}</div>
  ${miss.length?`<p class="sub2">자주 틀리는 단어 (틀림 횟수)</p><div class="miss">${miss.map(x=>`<span>${esc(x[0])}<small>${x[1]}번</small></span>`).join('')}</div>`:''}
+ ${miss.length?'<button class="fix" id="fixb">🔧 오답 브릭 수리 (5분)</button> ':''}<button class="rep" id="repb">📋 엄마 리포트 만들기</button><div class="repbox" id="repbox"></div>
  <div class="goal">하루 단어 목표 <button id="gm" aria-label="목표 줄이기">−</button><b style="font-size:20px;color:#1b1b1b">${goal}</b><button id="gp" aria-label="목표 늘리기">＋</button> 개</div>`;
+ if(document.getElementById('fixb'))document.getElementById('fixb').onclick=()=>open('pencil','-review');
+ document.getElementById('repb').onclick=()=>{
+  const last7=keys.slice(-7),t7=last7.reduce((a,k)=>({ok:a.ok+days[k].ok,ng:a.ng+days[k].ng}),{ok:0,ng:0});
+  const r7=t7.ok+t7.ng?Math.round(t7.ok/(t7.ok+t7.ng)*100):0;
+  const best=last7.slice().sort((a,b)=>days[b].ok-days[a].ok)[0];
+  const praise=r7>=90?'정답률이 아주 높아요. 이제 힌트 없이 쓰는 연습으로 한 단계 올려도 좋아요.':r7>=75?'꾸준히 늘고 있어요. 자주 틀리는 단어만 잡으면 돼요.':'아직 소리와 글자를 연결하는 중이에요. 하루 양을 조금 줄이고 천천히 가요.';
+  const txt=`[지호 브릭 영어 · 최근 ${last7.length}일 리포트]
+· 공부한 날: ${last7.length}일 (할 양 다 한 날 ${last7.filter(full).length}일, 연속 ${streak}일)
+· 맞힘 ${t7.ok}개 / 틀림 ${t7.ng}개 · 정답률 ${r7}%
+· 가장 많이 한 날: ${best?best.slice(5).replace('-','/')+' ('+days[best].ok+'개)':'-'}
+· 누적 브릭: ${tot.ok}개
+· 자주 틀리는 단어: ${miss.slice(0,6).map(x=>x[0]).join(', ')||'없음'}
+· 한마디: ${praise}`;
+  const box=document.getElementById('repbox');box.textContent=txt;box.classList.add('on');
+  const b=document.getElementById('repb');
+  try{navigator.clipboard.writeText(txt).then(()=>{b.textContent='✅ 복사됐어요 — 카톡에 붙여 넣기'},()=>{b.textContent='📋 아래 글을 길게 눌러 복사해요'})}catch(e){b.textContent='📋 아래 글을 길게 눌러 복사해요'}
+ };
  const setG=v=>{const d=JB.load();d.goal=Math.max(10,Math.min(80,v));try{localStorage.setItem('jb',JSON.stringify(d))}catch(e){}draw()};
  document.getElementById('gm').onclick=()=>setG(goal-5);document.getElementById('gp').onclick=()=>setG(goal+5);
 }
 const ov=document.getElementById('ov'),fr=document.getElementById('fr');
-function open(k){const a=APPS.find(x=>x.k===k);document.getElementById('ovt').textContent=a.ic+' '+a.n;fr.src=a.f+'#embed';ov.classList.add('on');document.body.style.overflow='hidden'}
+function open(k,h){const a=APPS.find(x=>x.k===k);document.getElementById('ovt').textContent=h?'🔧 오답 브릭 수리':a.ic+' '+a.n;fr.src=a.f+'#embed'+(h||'');ov.classList.add('on');document.body.style.overflow='hidden'}
 document.getElementById('home').onclick=()=>{ov.classList.remove('on');fr.src='about:blank';document.body.style.overflow='';draw()};
 document.getElementById('go').onclick=()=>open('pencil');
 window.addEventListener('pageshow',draw);document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
+const MASK=['X.X.X...........X.X.X','XXXXX...........XXXXX','XXXXX..X.X.X.X..XXXXX','XXXXX..XXXXXXX..XXXXX','XXXXX..XXXXXXX..XXXXX','XXXXXX.XXXXXXX.XXXXXX','XXXXXXXXXXXXXXXXXXXXX','XXXXXXXXXXXXXXXXXXXXX','XXXXXXXXXXXXXXXXXXXXX','XXXXXXXXXXXXXXXXXXXXX','XXXXXXXXX...XXXXXXXXX','XXXXXXXXX...XXXXXXXXX','XXXXXXXXX...XXXXXXXXX'];
+const CELLS=[];for(let r=MASK.length-1;r>=0;r--)for(let c=0;c<MASK[r].length;c++)if(MASK[r][c]==='X')CELLS.push([c,r]);
+const DAYC=['#d6261e','#1e6fd9','#f5c518','#2f9e44','#fe8a18','#f4f4f4','#36aebf','#923978','#82422a','#bbe90b'];
+function shade(h,f){const n=parseInt(h.slice(1),16);const r=n>>16,g=n>>8&255,b=n&255;return `rgb(${[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v*f))))})`}
+function drawCastle(J){
+ const days=J.days||{},keys=Object.keys(days).sort();const cols=[];keys.forEach((k,i)=>{for(let j=0;j<days[k].ok;j++)cols.push(DAYC[i%DAYC.length])});
+ const total=cols.length,per=CELLS.length,done=Math.floor(total/per),inNow=total%per;
+ const start=total-inNow;const cv=document.getElementById('cv'),W=cv.clientWidth||600,cs=Math.floor(W/21),H=cs*MASK.length+cs*.4;
+ const dpr=window.devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+'px';const o=cv.getContext('2d');o.scale(dpr,dpr);
+ const ox=(W-cs*21)/2;
+ CELLS.forEach(([c,r],i)=>{const x=ox+c*cs,y=cs*.4+r*cs;
+  if(i<inNow){const col=cols[start+i];o.fillStyle=shade(col,.62);o.fillRect(x+2,y+2,cs,cs);o.fillStyle=col;o.fillRect(x,y,cs-1,cs-1);
+   o.fillStyle=shade(col,1.2);o.fillRect(x,y,cs-1,2);o.fillStyle=shade(col,.75);o.fillRect(x,y+cs-3,cs-1,2);
+   o.beginPath();o.arc(x+cs/2+1,y+cs/2+1,cs*.28,0,7);o.fillStyle=shade(col,.6);o.fill();o.beginPath();o.arc(x+cs/2,y+cs/2,cs*.28,0,7);o.fillStyle=shade(col,1.05);o.fill();
+   o.beginPath();o.arc(x+cs/2-cs*.1,y+cs/2-cs*.1,cs*.07,0,7);o.fillStyle='rgba(255,255,255,.6)';o.fill();}
+  else{o.strokeStyle='rgba(255,255,255,.75)';o.setLineDash([3,3]);o.lineWidth=1;o.strokeRect(x+.5,y+.5,cs-2,cs-2);o.setLineDash([])}
+ });
+ document.getElementById('cinfo').innerHTML=`<span>쌓은 브릭 <b>${total}</b>개</span><span>${done?`완성한 성 <b>${done}</b>채 🏰 · `:''}성 ${done+1}번 완성까지 <b>${per-inNow}</b>개</span>`;
+}
+function rain(){const C=['#d6261e','#1e6fd9','#f5c518','#2f9e44','#fe8a18','#fff'];for(let i=0;i<46;i++){const d=document.createElement('div');d.className='rain';d.style.left=Math.random()*100+'vw';d.style.background=C[i%C.length];d.style.setProperty('--r',(Math.random()*720-360)+'deg');d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=(Math.random()*.6)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4000)}}
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>drawCastle(JB.load()),150)});
 draw();
 }
 </script>
