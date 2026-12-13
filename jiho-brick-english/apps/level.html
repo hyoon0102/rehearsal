@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지호 파닉스 레벨테스트 준비</title>
+<meta name="claude:search" content="Spotlight on Phonics 1~3권 단어와 사이트워드, 문장 읽기를 연습하는 어린이 영어 파닉스 연습 도구. 단어를 보고 읽기, 듣고 고르기, 스펠링 쓰기, 문장 읽기, 모의 레벨테스트 모드가 있다. 흰 카드와 검정 버튼의 깔끔한 대시보드 형태의 플래시카드·받아쓰기 앱.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#111113);--card:light-dark(#fff,#1c1c1f);--line:light-dark(#e3e3e8,#2e2e33);--ink:light-dark(#1d1d1f,#f2f2f5);--sub:light-dark(#6e6e73,#a1a1a8);--pri:light-dark(#000,#fff);--onpri:light-dark(#fff,#000);--soft:light-dark(#eef5ff,#16243a);--blue:#0a84ff;--purple:#8e5cf7;--teal:#14b8a6;--orange:#f59e0b;--pink:#ec4899;--good:#1f9d55;--bad:#e0483e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo",Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="brick.css">
+<script src="brick.js" defer></script>
+<script src="track.js"></script>
+<script>if(location.hash==="#embed")document.documentElement.classList.add("embed")</script>
+</head>
+<body>
+<style>
+header{background:var(--card);border-bottom:1px solid var(--line);padding:20px 24px 14px}
+header .in{max-width:1200px;margin:0 auto}
+h1{font-size:24px;margin:0 0 2px;letter-spacing:-.4px}
+.desc{color:var(--sub);font-size:14px;margin:0 0 14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;font-size:14px;font-weight:600;cursor:pointer;min-height:40px}
+.chip.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+</style>
+<header><div class="in">
+<h1>지호 파닉스 · 사이트워드</h1>
+<p class="desc">영어학원 레벨테스트 대비 — 보고 읽기 · 듣고 고르기 · 스펠링 · 문장 읽기를 한곳에서</p>
+<div class="chips" id="modes">
+<button class="chip" data-m="read">보고 읽기</button>
+<button class="chip" data-m="listen">듣고 고르기</button>
+<button class="chip" data-m="spell">스펠링</button>
+<button class="chip" data-m="sent">문장 읽기</button>
+<button class="chip" data-m="test">모의 레벨테스트</button>
+</div></div></header>
+
+<style>
+.wrap{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;padding:16px 24px 40px;max-width:1200px;margin:0 auto}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr);padding:12px}header{padding:16px 14px 12px}.side{order:2}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.side .card+.card{margin-top:12px}
+.lbl{font-size:13px;color:var(--sub);font-weight:700;margin:0 0 10px}
+.set{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;font-size:14px;min-height:44px}
+.set.on{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri);font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.set .n{margin-left:auto;color:var(--sub);font-size:12px;font-weight:500}
+.tog{display:flex;align-items:center;justify-content:space-between;font-size:14px;padding:6px 0;gap:10px}
+.tog input{width:20px;height:20px;accent-color:var(--pri)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 6px}
+.bar i{display:block;height:100%;background:var(--pri);border-radius:99px}
+.stat{display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}
+.stat b{color:var(--ink)}
+.sbtn{width:100%;margin-top:8px;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--pri)}
+.note{background:var(--soft);border-left:3px solid var(--blue);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--ink)}
+</style>
+<div class="wrap">
+<aside class="side">
+<div class="card"><p class="lbl">연습 범위 (여러 개 선택 가능)</p><div id="sets"></div></div>
+<div class="card">
+<p class="lbl">설정</p>
+<label class="tog">그림 힌트 보여주기 <input type="checkbox" id="pic"></label>
+<label class="tog">틀린 것만 연습 <input type="checkbox" id="wrongOnly"></label>
+<label class="tog">순서 섞기 <input type="checkbox" id="shuf"></label>
+<div class="tog" style="display:block">읽어주는 속도 <span id="rateV" style="color:var(--sub);font-size:13px"></span><input type="range" id="rate" min="0.5" max="1.1" step="0.05"></div>
+</div>
+<div class="card">
+<p class="lbl">진도</p>
+<div class="bar"><i id="pbar" style="width:0%"></i></div>
+<div class="stat"><span>익힌 단어</span><b id="pMaster">0</b></div>
+<div class="stat"><span>지금 틀린 단어</span><b id="pWrong">0</b></div>
+<div class="stat"><span>선택 범위 전체</span><b id="pAll">0</b></div>
+<p style="font-size:12px;color:var(--sub);margin:8px 0 0">2번 이상 맞히고 마지막에도 맞힌 단어를 '익힌 단어'로 셉니다.</p>
+<button class="sbtn" id="editBtn">단어·문장 목록 고치기</button>
+<button class="sbtn" id="resetStats">진도 기록 지우기</button>
+</div>
+</aside>
+
+<style>
+.stage{min-height:520px;display:flex;flex-direction:column}
+.meta{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);flex-wrap:wrap}
+.meta .tag{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--ink);font-weight:600}
+.meta .cnt{margin-left:auto}
+.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px 0;text-align:center}
+.emo{font-size:84px;line-height:1.1}
+.word{font-size:clamp(60px,14vw,120px);font-weight:700;letter-spacing:1px;line-height:1.1;word-break:keep-all}
+.grp{font-size:15px;color:var(--sub)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px 20px;font-size:17px;font-weight:700;cursor:pointer;min-height:52px;min-width:120px}
+.btn.pri{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.btn.good{border-color:var(--good);color:var(--good)}
+.btn.bad{border-color:var(--bad);color:var(--bad)}
+.btn.ghost{border-color:transparent;color:var(--sub);font-size:15px;min-height:44px;min-width:0}
+.btn.big{font-size:20px;padding:18px 30px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:560px}
+.opt{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:20px 10px;font-size:clamp(28px,6vw,44px);font-weight:700;cursor:pointer;transition:transform .1s}
+.opt:active{transform:scale(.97)}
+.opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--card));color:var(--good)}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card));color:var(--bad)}
+.slots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.slot{width:54px;height:66px;border:1px solid var(--line);border-bottom:3px solid var(--ink);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:700}
+.slot.ok{color:var(--good);border-bottom-color:var(--good)}
+.slot.no{color:var(--bad);border-bottom-color:var(--bad)}
+.kb{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;width:100%;max-width:620px;margin:8px auto 0}
+.kb button{height:52px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:22px;font-weight:700;cursor:pointer}
+.kb button.w2{grid-column:span 2;font-size:15px}
+.sent{font-size:clamp(30px,6.5vw,52px);font-weight:700;line-height:1.5;display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;max-width:900px}
+.sent button{background:none;border:0;border-bottom:2px dashed transparent;padding:0 2px;cursor:pointer;font-weight:700}
+.sent button:hover{border-bottom-color:var(--line)}
+.sent button.hl{border-bottom-color:var(--blue);color:var(--blue)}
+.answer{font-size:44px;font-weight:700;color:var(--good)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;width:100%;margin:10px 0}
+.res div{border:1px solid var(--line);border-radius:12px;padding:14px;text-align:left}
+.res b{font-size:30px;display:block}
+.res span{font-size:13px;color:var(--sub)}
+.wl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:700px}
+.wl span{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:16px;font-weight:600}
+.pulse{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;padding:14px;z-index:9}
+.modal.on{display:flex}
+.modal .card{width:100%;max-width:720px;max-height:92vh;overflow:auto}
+.modal select,.modal textarea{width:100%;font:16px/1.5 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--ink)}
+.modal textarea{height:320px;margin-top:10px}
+</style>
+<main class="card stage" id="stage"></main>
+</div>
+
+<div class="modal" id="modal"><div class="card">
+<p class="lbl" style="font-size:16px;color:var(--ink)">단어·문장 목록 고치기</p>
+<div class="note" style="margin-bottom:10px">교재와 다른 단어가 있으면 여기서 바로 고치세요. 한 줄에 <b>소리그룹: 단어 단어 단어</b> 형식이고, 단어 뒤에 그림(이모지)을 붙일 수 있어요. 예) <code>-at: cat🐱 hat🎩 bat</code> · 문장 목록은 한 줄에 한 문장.</div>
+<select id="edSel"></select>
+<textarea id="edTxt" spellcheck="false"></textarea>
+<div class="row" style="justify-content:flex-end">
+<button class="btn ghost" id="edDef">이 목록 처음대로</button>
+<button class="btn" id="edClose">닫기</button>
+<button class="btn pri" id="edSave">저장</button>
+</div></div></div>
+
+<script>
+{
+const DEF={
+b1:`Aa: apple🍎 ant🐜 alligator🐊
+Bb: bear🐻 ball⚽ bus🚌
+Cc: cat🐱 cap🧢 cup🥤
+Dd: dog🐶 duck🦆 doll🪆
+Ee: egg🥚 elephant🐘 elbow💪
+Ff: fish🐟 fox🦊 fan🪭
+Gg: goat🐐 gum🍬 gorilla🦍
+Hh: hat🎩 hen🐔 horse🐴
+Ii: igloo🛖 ink🖋️ iguana🦎
+Jj: jam🍯 jet✈️ juice🧃
+Kk: kite🪁 king🤴 key🔑
+Ll: lion🦁 lamp💡 leg🦵
+Mm: map🗺️ moon🌙 milk🥛
+Nn: nest🪺 net🥅 nose👃
+Oo: octopus🐙 ox🐂 olive🫒
+Pp: pig🐷 pen🖊️ pizza🍕
+Qq: queen👸 quilt🛏️ question❓
+Rr: rabbit🐰 ring💍 robot🤖
+Ss: sun☀️ sock🧦 six6️⃣
+Tt: tiger🐯 top🔝 ten🔟
+Uu: umbrella☂️ up⬆️ uncle👨
+Vv: van🚐 vest🦺 violin🎻
+Ww: web🕸️ watch⌚ wolf🐺
+Xx: box📦 mix🥣 wax🕯️
+Yy: yo-yo🪀 yak🐃 yellow💛
+Zz: zebra🦓 zoo🦒 zipper🤐`,
+b2:`-ad: dad👨 sad😢 mad😠 bad👎
+-am: ham🍖 jam🍯 yam🍠 ram🐏
+-an: can🥫 fan🪭 man👨 pan🍳 van🚐
+-ap: cap🧢 map🗺️ nap😴 tap🚰
+-at: cat🐱 hat🎩 bat🦇 rat🐀 mat
+-ag: bag👜 tag🏷️ wag🐕
+-ed: bed🛏️ red🔴
+-en: hen🐔 pen🖊️ ten🔟
+-et: jet✈️ net🥅 pet🐶 wet💦 vet🩺
+-eg: leg🦵 peg beg
+-ig: big🐘 pig🐷 dig⛏️ wig💇
+-in: bin🗑️ fin🦈 pin📌 win🏆
+-ip: dip lip👄 hip zip🤐
+-it: hit🥊 kit🧰 sit🪑 pit
+-ix: fix🔧 mix🥣 six6️⃣
+-og: dog🐶 fog🌫️ hog🐗 log🪵
+-op: hop🐇 mop🧹 pop🎈 top🔝
+-ot: dot⚫ hot🔥 pot🍲 cot
+-ox: box📦 fox🦊
+-ug: bug🐛 hug🤗 jug🫖 mug☕ rug
+-un: bun🍞 fun🎉 run🏃 sun☀️
+-ut: cut✂️ hut🛖 nut🥜
+-ub: cub🐻 rub tub🛁`,
+b3:`a_e: cake🎂 bake🧁 lake🏞️ make
+a_e: game🎮 name📛 same
+a_e: cape🦸 tape📼 cave🕳️ wave🌊
+a_e: date📅 gate🚪 cane🦯 mane🦁 vase🏺
+i_e: bike🚲 hike🥾 like👍
+i_e: dice🎲 mice🐭 rice🍚
+i_e: kite🪁 bite line nine9️⃣ pine🌲
+i_e: hide🙈 ride wide five5️⃣ dive🤿 hive🐝
+o_e: bone🦴 cone🍦 hole🕳️ pole
+o_e: home🏠 dome nose👃 rose🌹 hose
+o_e: rope🪢 hope🙏 note📝
+u_e: cube🧊 tube🧪 cute🥰 mule🫏
+u_e: June📅 tune🎵 dune🏜️ flute🪈`,
+sw1:`Pre-primer: a and away big blue can come down find for funny go help here I in is it jump little look make me my not one play red run said see the three to two up we where yellow you`,
+sw2:`Primer: all am are at ate be black brown but came did do eat four get good have he into like must new no now on our out please pretty ran ride saw say she so soon that there they this too under want was well went what white who will with yes`,
+s1:`I see an apple.
+It is a big bear.
+I have a red ball.
+Look at the fish.
+The cat is little.
+I like the yellow sun.
+Here is my kite.`,
+s2:`The cat is on the mat.
+Dad has a hat.
+A rat sat on a bag.
+I can see a red hen.
+The pet is wet.
+Ten men get on a jet.
+The big pig can dig.
+Six pins are in the bin.
+A fox is in the box.
+The dog is in the fog.
+It is hot in the pot.
+A bug is on the rug.
+I can run in the sun.
+The cub is in the tub.
+Get the cap and the map.`,
+s3:`I like my bike.
+We make a cake.
+Five mice hide in the hole.
+The kite is up.
+I can ride a bike.
+The cute mule has a bone.
+Look at the red rose.
+I see nine pine trees.
+The cube is in the tube.
+I hope we play a game.
+Come home at five.
+Put the rose in the vase.
+She can dive in the lake.`
+};
+const SETS=[
+ {k:'b1',name:'Book 1 · 알파벳 첫소리',c:'var(--blue)',s:'s1'},
+ {k:'b2',name:'Book 2 · 단모음',c:'var(--purple)',s:'s2'},
+ {k:'b3',name:'Book 3 · 장모음 (매직 e)',c:'var(--teal)',s:'s3'},
+ {k:'sw1',name:'사이트워드 ① Pre-primer',c:'var(--orange)'},
+ {k:'sw2',name:'사이트워드 ② Primer',c:'var(--pink)'}
+];
+const ED=[['b1','Book 1 단어'],['b2','Book 2 단어'],['b3','Book 3 단어'],['sw1','사이트워드 ①'],['sw2','사이트워드 ②'],['s1','Book 1 문장'],['s2','Book 2 문장'],['s3','Book 3 문장']];
+const MODES={read:'보고 읽기',listen:'듣고 고르기',spell:'스펠링',sent:'문장 읽기',test:'모의 레벨테스트'};
+
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let data=Object.assign({},DEF,LS.get('jp_data',{}));
+let stats=LS.get('jp_stats',{});
+let P=Object.assign({sets:['b2','sw1'],mode:'read',wrongOnly:false,pic:true,shuf:true,rate:.8},LS.get('jp_prefs',{}));
+const saveP=()=>LS.set('jp_prefs',P);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const setOf=k=>SETS.find(s=>s.k===k);
+
+function words(k){const m=new Map();(data[k]||'').split('\n').forEach(line=>{line=line.trim();if(!line)return;let g='',r=line;const i=line.indexOf(':');if(i>-1){g=line.slice(0,i).trim();r=line.slice(i+1)}r.split(/[\s,]+/).forEach(t=>{const x=t.match(/^([A-Za-z][A-Za-z'\-]*)(.*)$/);if(!x)return;const id=k+':'+x[1].toLowerCase();if(!m.has(id))m.set(id,{id,w:x[1],emo:x[2].trim(),set:k,g})})});return [...m.values()]}
+function sents(k){return (data[k]||'').split('\n').map(s=>s.trim()).filter(Boolean).map(t=>({id:k+':'+t,w:t,set:k}))}
+const isWrong=id=>stats[id]&&stats[id].last===0;
+const isMaster=id=>stats[id]&&stats[id].c>=2&&stats[id].last===1;
+function record(id,ok){window.JB&&JB.log('level',ok,id.slice(id.indexOf(':')+1));const s=stats[id]||{c:0,w:0};ok?s.c++:s.w++;s.last=ok?1:0;stats[id]=s;LS.set('jp_stats',stats);side()}
+
+let voice=null;
+function pickVoice(){const v=speechSynthesis.getVoices().filter(x=>/^en[-_]US/i.test(x.lang));voice=v.find(x=>/Samantha|Google US English|Aria|Jenny|Allison/i.test(x.name))||v[0]||null}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function say(t,r){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=(r||1)*P.rate;speechSynthesis.speak(u)}catch(e){}}
+
+function wordPool(){let a=[];P.sets.forEach(k=>a=a.concat(words(k)));if(P.wrongOnly)a=a.filter(x=>isWrong(x.id));return a}
+function sentPool(){let ks=P.sets.map(k=>setOf(k).s).filter(Boolean);if(!ks.length)ks=['s1','s2','s3'];let a=[];ks.forEach(k=>a=a.concat(sents(k)));if(P.wrongOnly)a=a.filter(x=>isWrong(x.id));return a}
+
+let Q=[],qi=0,st={};
+function build(){
+ let a=P.mode==='sent'?sentPool():wordPool();
+ if(P.mode==='spell')a=a.filter(x=>/^[a-zA-Z]+$/.test(x.w));
+ Q=P.shuf?shuffle(a):a;qi=0;st={};render();
+}
+const cur=()=>Q[qi];
+function next(){qi++;st={};if(qi>=Q.length){done();return}render()}
+function prev(){if(qi>0){qi--;st={};render()}}
+const S=$('stage');
+
+function tag(it){const s=setOf(it.set)||setOf('b'+it.set.slice(1));return `<span class="tag"><span class="dot" style="background:${s.c}"></span>${esc(s.name)}${it.g?' · '+esc(it.g):''}</span>`}
+function head(it){return `<div class="meta">${tag(it)}<span class="cnt">${qi+1} / ${Q.length}</span></div>`}
+function empty(){S.innerHTML=`<div class="center"><div class="grp">${P.wrongOnly?'지금 틀린 단어가 없어요. 잘했어요!':'왼쪽에서 연습 범위를 골라 주세요.'}</div></div>`}
+function done(){S.innerHTML=`<div class="center"><div class="emo">🎉</div><div class="word" style="font-size:44px">다 했어요!</div><div class="grp">${Q.length}개를 모두 연습했어요.</div><div class="row"><button class="btn pri big" id="again">한 번 더</button></div></div>`;$('again').onclick=build}
+function picHTML(it){return P.pic&&P.mode!=='test'&&it.emo?`<div class="emo">${esc(it.emo)}</div>`:''}
+
+function vRead(){
+ const it=cur();if(!it)return empty();
+ S.innerHTML=head(it)+`<div class="center">${picHTML(it)}<div class="word pulse">${esc(it.w)}</div></div>
+ <div class="note" style="text-align:center">지호가 먼저 소리 내어 읽고 → 🔊로 맞는지 확인해요</div>
+ <div class="row"><button class="btn" id="sp">🔊 소리 듣기</button></div>
+ <div class="row"><button class="btn bad" id="no">다시 해요</button><button class="btn good" id="yes">읽었어요 ✓</button></div>
+ <div class="row"><button class="btn ghost" id="pv">← 이전</button><button class="btn ghost" id="nx">건너뛰기 →</button></div>`;
+ $('sp').onclick=()=>say(it.w,.9);
+ $('yes').onclick=()=>{record(it.id,true);say(it.w);next()};
+ $('no').onclick=()=>{record(it.id,false);say(it.w,.75);setTimeout(next,1100)};
+ $('pv').onclick=prev;$('nx').onclick=next;
+}
+
+function distract(it,n){
+ const all=words(it.set).filter(x=>x.w.toLowerCase()!==it.w.toLowerCase());
+ const end=it.w.slice(-2).toLowerCase(),first=it.w[0].toLowerCase();
+ const sc=x=>(x.g===it.g?3:0)+(x.w.slice(-2).toLowerCase()===end?2:0)+(x.w[0].toLowerCase()===first?1:0)+Math.random();
+ return all.sort((a,b)=>sc(b)-sc(a)).slice(0,n);
+}
+function vListen(it,cb){
+ it=it||cur();if(!it)return empty();
+ if(!st.opts)st.opts=shuffle([it].concat(distract(it,3)));
+ S.innerHTML=(cb?testHead():head(it))+`<div class="center"><button class="btn pri big" id="sp">🔊 다시 듣기</button><div class="grp" style="margin:8px 0 14px">들리는 단어를 골라요</div>
+ <div class="opts">${st.opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o.w)}</button>`).join('')}</div></div>`;
+ $('sp').onclick=()=>say(it.w);setTimeout(()=>say(it.w),250);
+ S.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(st.lock)return;st.lock=1;const o=st.opts[b.dataset.i],ok=o.id===it.id;
+  b.classList.add(ok?'ok':'no');if(!ok)S.querySelectorAll('.opt')[st.opts.indexOf(it)].classList.add('ok');
+  record(it.id,ok);if(ok)say(it.w);setTimeout(()=>cb?cb(ok):next(),ok?900:1700)});
+}
+
+function vSpell(it,cb){
+ it=it||cur();if(!it)return empty();
+ const ans=it.w.toLowerCase();st.t=st.t||'';
+ const paper=!!st.paper;
+ S.innerHTML=(cb?testHead():head(it))+`<div class="center"><button class="btn pri big" id="sp">🔊 단어 듣기</button>${picHTML(it)}
+ ${paper?(st.show?`<div class="answer pulse">${esc(it.w)}</div>`:`<div class="grp" style="margin-top:10px">공책에 써 보고 → 정답을 확인해요</div>`):`<div class="slots">${[...ans].map((c,i)=>`<div class="slot ${st.res?(st.t[i]===c?'ok':'no'):''}">${esc(st.t[i]||'')}</div>`).join('')}</div>`}
+ ${st.res==='no'?`<div class="answer">${esc(it.w)}</div>`:''}</div>
+ ${paper?(st.show?`<div class="row"><button class="btn bad" id="pn">틀렸어요</button><button class="btn good" id="py">맞았어요 ✓</button></div>`:`<div class="row"><button class="btn pri" id="ps">정답 보기</button></div>`)
+ :st.res?`<div class="row"><button class="btn pri big" id="go">다음 →</button></div>`
+ :`<div class="kb">${'qwertyuiopasdfghjklzxcvbnm'.split('').map(c=>`<button data-c="${c}">${c}</button>`).join('')}<button class="w2" id="bk">⌫ 지우기</button></div>
+ <div class="row"><button class="btn ghost" id="hint">힌트: 첫 글자</button>${cb?'':'<button class="btn ghost" id="pp">공책에 쓰기로 바꾸기</button>'}</div>`}`;
+ $('sp').onclick=()=>say(it.w,.85);if(!st.played){st.played=1;setTimeout(()=>say(it.w,.85),250)}
+ const fin=ok=>{record(it.id,ok);cb?cb(ok):next()};
+ if(paper){if($('ps'))$('ps').onclick=()=>{st.show=1;vSpell(it,cb)};if($('py')){$('py').onclick=()=>fin(true);$('pn').onclick=()=>fin(false)}return}
+ if(st.res){$('go').onclick=()=>{const ok=st.res==='ok';record(it.id,ok);cb?cb(ok):next()};return}
+ const check=()=>{if(st.t.length<ans.length)return;st.res=st.t===ans?'ok':'no';if(st.res==='ok'){say(it.w);vSpell(it,cb);setTimeout(()=>{if(st.res==='ok'){record(it.id,true);cb?cb(true):next()}},1000)}else vSpell(it,cb)};
+ S.querySelectorAll('.kb [data-c]').forEach(b=>b.onclick=()=>{if(st.t.length<ans.length){st.t+=b.dataset.c;vSpell(it,cb);check()}});
+ $('bk').onclick=()=>{st.t=st.t.slice(0,-1);vSpell(it,cb)};
+ $('hint').onclick=()=>{if(!st.t){st.t=ans[0];vSpell(it,cb);check()}};
+ if($('pp'))$('pp').onclick=()=>{st.paper=1;vSpell(it,cb)};
+}
+
+function vSent(it,cb){
+ it=it||cur();if(!it)return empty();
+ const toks=it.w.split(/\s+/);
+ S.innerHTML=(cb?testHead():head(it))+`<div class="center"><div class="sent pulse">${toks.map((t,i)=>`<button data-i="${i}">${esc(t)}</button>`).join('')}</div>
+ <div class="grp" style="margin-top:10px">모르는 단어는 눌러서 들어 봐요</div></div>
+ <div class="note" style="text-align:center">손가락으로 한 단어씩 짚으며 읽게 하고, 다 읽은 뒤 전체 듣기로 확인해요</div>
+ <div class="row"><button class="btn" id="sp">🔊 문장 전체 듣기</button></div>
+ <div class="row"><button class="btn bad" id="no">어려워요</button><button class="btn" id="mid">더듬더듬 읽음</button><button class="btn good" id="yes">술술 읽음 ✓</button></div>
+ ${cb?'':'<div class="row"><button class="btn ghost" id="pv">← 이전</button><button class="btn ghost" id="nx">건너뛰기 →</button></div>'}`;
+ S.querySelectorAll('.sent button').forEach(b=>b.onclick=()=>{S.querySelectorAll('.sent button').forEach(x=>x.classList.remove('hl'));b.classList.add('hl');say(toks[b.dataset.i].replace(/[^A-Za-z'\-]/g,''),.8)});
+ $('sp').onclick=()=>say(it.w,.85);
+ const fin=ok=>{record(it.id,ok);cb?cb(ok):next()};
+ $('yes').onclick=()=>fin(true);$('mid').onclick=()=>fin(false);$('no').onclick=()=>{say(it.w,.75);setTimeout(()=>fin(false),400)};
+ if(!cb){$('pv').onclick=prev;$('nx').onclick=next}
+}
+
+function vReadT(it,cb){
+ S.innerHTML=testHead()+`<div class="center"><div class="word pulse">${esc(it.w)}</div><div class="grp">그림 없이 읽어요</div></div>
+ <div class="row"><button class="btn bad" id="no">못 읽음</button><button class="btn good" id="yes">바로 읽음 ✓</button></div>
+ <div class="row"><button class="btn ghost" id="sp">🔊 (채점 후) 확인용 소리</button></div>`;
+ $('sp').onclick=()=>say(it.w);
+ $('yes').onclick=()=>{record(it.id,true);cb(true)};$('no').onclick=()=>{record(it.id,false);cb(false)};
+}
+
+let T=null;
+const AREA={read:'단어 읽기',listen:'듣고 고르기',spell:'스펠링',sent:'문장 읽기'};
+function testHead(){const t=T.items[T.i];return `<div class="meta"><span class="tag"><span class="dot" style="background:var(--pri)"></span>모의 레벨테스트 · ${AREA[t.type]}</span><span class="cnt">${T.i+1} / ${T.items.length}</span></div><div class="bar"><i style="width:${T.i/T.items.length*100}%"></i></div>`}
+function vTestStart(){
+ const w=shuffle(wordPool().filter(x=>!P.wrongOnly||true)),s=shuffle(sentPool());
+ S.innerHTML=`<div class="center" style="align-items:stretch;text-align:left;max-width:620px;margin:0 auto">
+ <div class="word" style="font-size:40px">모의 레벨테스트</div>
+ <p class="grp" style="text-align:left">학원 레벨테스트처럼 <b>읽기 → 듣기 → 쓰기 → 문장</b> 순서로 20문항을 섞어서 봐요. 왼쪽에서 고른 범위에서 출제돼요.</p>
+ <div class="res"><div><b>8</b><span>단어 읽기 (엄마가 채점)</span></div><div><b>6</b><span>듣고 고르기</span></div><div><b>4</b><span>스펠링</span></div><div><b>2</b><span>문장 읽기</span></div></div>
+ <div class="note">그림 힌트 없이 진행해요. 단어 읽기는 지호가 3초 안에 읽으면 '바로 읽음'으로 체크해 주세요.</div>
+ <div class="row"><button class="btn pri big" id="go" ${w.length<4?'disabled':''}>시작하기</button></div>
+ ${w.length<4?'<p class="grp">범위를 더 골라 주세요.</p>':''}</div>`;
+ if(w.length<4)return;
+ $('go').onclick=()=>{
+  const sp=shuffle(w.filter(x=>/^[a-zA-Z]+$/.test(x.w)&&x.w.length<=6));
+  const items=[...w.slice(0,8).map(it=>({type:'read',it})),...shuffle(w).slice(0,6).map(it=>({type:'listen',it})),...sp.slice(0,4).map(it=>({type:'spell',it})),...s.slice(0,2).map(it=>({type:'sent',it}))];
+  T={items,i:0,res:[]};tStep();
+ };
+}
+function tStep(){
+ if(T.i>=T.items.length)return tEnd();
+ const t=T.items[T.i];st={};
+ const cb=ok=>{T.res.push({type:t.type,it:t.it,ok});T.i++;tStep()};
+ ({read:vReadT,listen:vListen,spell:vSpell,sent:vSent})[t.type](t.it,cb);
+}
+function tEnd(){
+ const by=Object.keys(AREA).map(k=>{const r=T.res.filter(x=>x.type===k);return {k,n:r.length,o:r.filter(x=>x.ok).length}}).filter(x=>x.n);
+ const tot=T.res.filter(x=>x.ok).length,pct=Math.round(tot/T.res.length*100);
+ const msg=pct>=90?'탄탄해요! 레벨테스트 준비 완료 수준이에요.':pct>=70?'거의 다 왔어요. 틀린 것만 한 번 더 보면 좋아요.':'이 범위는 며칠 더 집중 연습이 필요해요.';
+ const wrong=T.res.filter(x=>!x.ok);
+ S.innerHTML=`<div class="center"><div class="word" style="font-size:64px">${tot} / ${T.res.length}</div><div class="grp" style="font-size:17px;color:var(--ink)">${msg}</div>
+ <div class="res">${by.map(b=>`<div><b>${b.o}/${b.n}</b><span>${AREA[b.k]}</span></div>`).join('')}</div>
+ ${wrong.length?`<div class="grp">다시 볼 것</div><div class="wl">${wrong.map(x=>`<span>${esc(x.it.w)}</span>`).join('')}</div>`:''}
+ <div class="row"><button class="btn" id="re">다시 보기</button>${wrong.length?'<button class="btn pri" id="fx">틀린 것만 연습</button>':''}</div></div>`;
+ $('re').onclick=vTestStart;
+ if($('fx'))$('fx').onclick=()=>{P.wrongOnly=true;P.mode='read';saveP();syncUI();build()};
+}
+
+function render(){
+ if(P.mode==='test')return;
+ ({read:vRead,listen:()=>vListen(),spell:()=>vSpell(),sent:()=>vSent()})[P.mode]();
+}
+
+function side(){
+ $('sets').innerHTML=SETS.map(s=>{const n=words(s.k).length;return `<button class="set ${P.sets.includes(s.k)?'on':''}" data-k="${s.k}"><span class="dot" style="background:${s.c}"></span>${esc(s.name)}<span class="n">${n}개</span></button>`}).join('');
+ $('sets').querySelectorAll('.set').forEach(b=>b.onclick=()=>{const k=b.dataset.k;P.sets=P.sets.includes(k)?P.sets.filter(x=>x!==k):P.sets.concat(k);saveP();side();start()});
+ let all=[];P.sets.forEach(k=>all=all.concat(words(k)));
+ const m=all.filter(x=>isMaster(x.id)).length,w=all.filter(x=>isWrong(x.id)).length;
+ $('pMaster').textContent=m;$('pWrong').textContent=w;$('pAll').textContent=all.length;
+ $('pbar').style.width=(all.length?m/all.length*100:0)+'%';
+}
+function syncUI(){
+ document.querySelectorAll('#modes .chip').forEach(c=>c.classList.toggle('on',c.dataset.m===P.mode));
+ $('pic').checked=P.pic;$('wrongOnly').checked=P.wrongOnly;$('shuf').checked=P.shuf;$('rate').value=P.rate;$('rateV').textContent='× '+(+P.rate).toFixed(2);
+ side();
+}
+function start(){try{speechSynthesis.cancel()}catch(e){}P.mode==='test'?vTestStart():build()}
+
+document.querySelectorAll('#modes .chip').forEach(c=>c.onclick=()=>{P.mode=c.dataset.m;saveP();syncUI();start()});
+$('pic').onchange=e=>{P.pic=e.target.checked;saveP();if(P.mode!=='test')render()};
+$('wrongOnly').onchange=e=>{P.wrongOnly=e.target.checked;saveP();start()};
+$('shuf').onchange=e=>{P.shuf=e.target.checked;saveP();start()};
+$('rate').oninput=e=>{P.rate=+e.target.value;saveP();$('rateV').textContent='× '+P.rate.toFixed(2)};
+$('resetStats').onclick=()=>{if($('resetStats').dataset.c){stats={};LS.set('jp_stats',stats);side();$('resetStats').textContent='진도 기록 지우기';delete $('resetStats').dataset.c}else{$('resetStats').dataset.c=1;$('resetStats').textContent='한 번 더 누르면 지워져요'}};
+
+$('edSel').innerHTML=ED.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+const edLoad=()=>{$('edTxt').value=data[$('edSel').value]||''};
+$('editBtn').onclick=()=>{edLoad();$('modal').classList.add('on')};
+$('edSel').onchange=edLoad;
+$('edClose').onclick=()=>$('modal').classList.remove('on');
+$('edDef').onclick=()=>{$('edTxt').value=DEF[$('edSel').value]};
+$('edSave').onclick=()=>{const k=$('edSel').value;data[k]=$('edTxt').value;const cus=LS.get('jp_data',{});cus[k]=data[k];LS.set('jp_data',cus);$('modal').classList.remove('on');side();start()};
+
+document.addEventListener('keydown',e=>{if($('modal').classList.contains('on'))return;if(P.mode==='spell'&&!st.res&&!st.paper&&/^[a-z]$/i.test(e.key)){const b=S.querySelector(`.kb [data-c="${e.key.toLowerCase()}"]`);if(b)b.click()}else if(P.mode==='spell'&&e.key==='Backspace'&&$('bk'))$('bk').click()});
+
+syncUI();start();
+}
+</script>
+</body>
+</html>

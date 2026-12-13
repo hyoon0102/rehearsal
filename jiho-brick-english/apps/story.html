@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지호의 첫 영어 이야기책</title>
+<meta name="claude:search" content="아이가 배운 파닉스 단어와 사이트워드만으로 쓴 AR 0점대 영어 그림 이야기책 4권. 책장에서 책을 골라 넘기며 읽고, 단어를 누르면 소리를 듣고, 읽어 주기에서는 단어가 하나씩 강조된다. 다 읽으면 도장과 읽은 횟수가 남는 깔끔한 그림책 뷰어.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#111113);--card:light-dark(#fff,#1c1c1f);--line:light-dark(#e3e3e8,#2e2e33);--ink:light-dark(#1d1d1f,#f2f2f5);--sub:light-dark(#6e6e73,#a1a1a8);--pri:light-dark(#000,#fff);--onpri:light-dark(#fff,#000);--soft:light-dark(#eef5ff,#16243a);--blue:#0a84ff;--good:#1f9d55;--gold:#f5b301}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo",Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.en{font-family:Andika,"Comic Sans MS",system-ui,sans-serif}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="brick.css">
+<script src="brick.js" defer></script>
+<script src="track.js"></script>
+<script>if(location.hash==="#embed")document.documentElement.classList.add("embed")</script>
+</head>
+<body>
+<style>
+header{background:var(--card);border-bottom:1px solid var(--line);padding:18px 20px 12px}
+header .in{max-width:980px;margin:0 auto}
+h1{font-size:24px;margin:0;letter-spacing:-.4px}
+.desc{color:var(--sub);font-size:14px;margin:2px 0 12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;font-size:14px;font-weight:600;cursor:pointer;min-height:40px}
+.chip.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+main{max-width:980px;margin:0 auto;padding:16px 16px 48px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.cover{border:1px solid var(--line);background:var(--card);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column}
+.cover .art{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:84px}
+.cover .tx{padding:12px 14px 14px}
+.cover b{display:block;font-size:20px;line-height:1.2}
+.cover span{font-size:13px;color:var(--sub)}
+.cover .st{margin-top:6px;font-size:13px;font-weight:700}
+.note{background:var(--soft);border-left:3px solid var(--blue);border-radius:8px;padding:10px 12px;font-size:14px;margin-top:14px}
+</style>
+<header><div class="in">
+<h1>지호의 첫 영어 이야기책 📚</h1>
+<p class="desc">지호가 배운 단어로만 쓴 AR 0점대 그림책 4권 — 모르는 단어는 눌러서 들어요</p>
+<div class="chips" id="mode">
+<button class="chip" data-m="self">지호가 먼저 읽기</button>
+<button class="chip" data-m="listen">듣고 따라 읽기</button>
+</div></div></header>
+
+<style>
+.reader{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.rtop{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.rtop b{font-size:16px;flex:1}
+.x{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600;cursor:pointer;min-height:40px}
+.pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pages::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column}
+.scene{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;gap:4%;font-size:clamp(54px,13vw,120px);position:relative;overflow:hidden}
+.scene span{display:inline-block;animation:bob 3s ease-in-out infinite}
+.scene span:nth-child(2){animation-delay:-1s}.scene span:nth-child(3){animation-delay:-2s}
+@keyframes bob{50%{transform:translateY(-6%)}}
+.scene img.photo,.cover .art img{width:100%;height:100%;object-fit:cover;display:block}
+.scene .pn{position:absolute;right:12px;bottom:8px;font-size:13px;color:rgba(0,0,0,.45);font-weight:700;animation:none}
+.sky{background:#cfe8ff}.fog{background:#e3e6eb}.grass{background:#d6efc6}.sun{background:#ffe2cc}.room{background:#f1e9e0}.magic{background:#e6e0ff}.home{background:#f1e9e0}
+.text{padding:22px 16px 26px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;font-size:clamp(34px,7.5vw,56px);font-weight:700;line-height:1.35;min-height:150px;align-content:center}
+.text button{background:none;border:0;border-bottom:3px solid transparent;padding:0 2px;cursor:pointer;font-weight:700;border-radius:6px}
+.text button.h{background:var(--soft);border-bottom-color:var(--blue)}
+.text button.ask{border-bottom-color:var(--gold)}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 14px;border-top:1px solid var(--line);flex-wrap:wrap}
+.nav{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;cursor:pointer}
+.read{background:var(--pri);color:var(--onpri);border:0;border-radius:12px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;min-height:52px}
+.dots{display:flex;gap:5px;flex:1;justify-content:center;flex-wrap:wrap}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--pri)}
+.end{padding:26px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.stamp{font-size:72px;line-height:1;animation:pop .5s}
+@keyframes pop{0%{transform:scale(.4) rotate(-20deg)}70%{transform:scale(1.15)}}
+.wl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:640px}
+.wl button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 12px;font-size:18px;font-weight:700;cursor:pointer}
+.hold{position:relative;overflow:hidden;background:var(--pri);color:var(--onpri);border:0;border-radius:12px;padding:14px 22px;font-size:17px;font-weight:700;cursor:pointer;min-height:52px}
+.hold i{position:absolute;left:0;top:0;bottom:0;width:0;background:color-mix(in srgb,var(--good) 55%,transparent)}
+.hold.go i{width:100%;transition:width 1.3s linear}.hold span{position:relative}
+.meta{font-size:13px;color:var(--sub)}
+</style>
+<main id="M"></main>
+
+<script>
+{
+const BOOKS=[{"id": "kite", "title": "Jiho and the Red Kite", "ko": "지호와 빨간 연", "cover": "🪁", "bg": "#cfe8ff", "pages": [["Here is Jiho.", "🧒", "sky", "../img/jiho.jpg"], ["Jiho has a red kite.", "🧒 🪁", "sky"], ["Look! The kite can go up.", "🪁 ⬆️", "sky"], ["Up, up, up it can go.", "☁️ 🪁 ☁️", "sky"], ["The kite is in the fog.", "🌫️ 🪁 🌫️", "fog"], ["\"Come, kite!\" said Jiho.", "🧒 💬", "grass"], ["The kite is on a big log.", "🪁 🪵", "grass"], ["A little cub is there.", "🐻 🪵", "grass"], ["The cub has the kite!", "🐻 🪁", "grass"], ["\"Yes! Play with me,\" said Jiho.", "🧒 🐻", "grass"], ["Jiho and the cub run in the sun.", "☀️ 🧒 🐻 🪁", "sun"]], "coverImg": "../img/jiho.jpg"}, {"id": "mice", "title": "Five Mice and a Cake", "ko": "생쥐 다섯 마리와 케이크", "cover": "🎂", "bg": "#ffe3e8", "pages": [["Look! Here is a cake.", "🎂", "room"], ["It is a big cake.", "🎂 🎂", "room"], ["Five mice see the cake.", "🐭🐭🐭🐭🐭 👀", "room"], ["The mice like cake.", "🐭 ❤️ 🎂", "room"], ["They hide in a box.", "📦 🐭", "room"], ["They hop up to the cake.", "🐭 ⤴️ 🎂", "room"], ["Mom said, \"What is this?\"", "👩 ❓", "room"], ["\"Mice!\" said Mom.", "👩 😮 🐭", "room"], ["The mice run home.", "🐭💨 🏠", "grass"], ["Mom cut the cake.", "👩 🔪 🍰", "room"], ["The mice have a little bun.", "🐭 🍞", "grass"], ["Yes! The mice like the bun.", "🐭🐭🐭🐭🐭 😋", "grass"]]}, {"id": "tap", "title": "Tap, Tap, Tap!", "ko": "톡, 톡, 톡! (마법 e)", "cover": "🦸", "bg": "#e9e3ff", "pages": [["Jiho has a blue cap.", "🧒 🧢", "room"], ["Tap, tap, tap!", "👆 ✨ 🧢", "magic"], ["The cap is a cape!", "🧢 ➡️ 🦸", "magic"], ["Look at Jiho in a cape.", "🦸", "sky"], ["Here is a pin. Tap, tap, tap!", "📌 ✨", "magic"], ["The pin is a pine!", "📌 ➡️ 🌲", "grass"], ["Here is a tub. Tap, tap, tap!", "🛁 ✨", "magic"], ["The tub is a tube!", "🛁 ➡️ 🧪", "magic"], ["Here is a cub. Tap, tap, tap!", "🐻 ✨", "magic"], ["The cub is a cube!", "🐻 ➡️ 🧊", "magic"], ["Tap! The cube is a cub.", "🧊 ➡️ 🐻", "grass"], ["\"Come and play!\" said Jiho.", "🦸 🐻", "sun"]]}, {"id": "dog", "title": "The Dog and the Bone", "ko": "강아지와 뼈다귀", "cover": "🦴", "bg": "#e3f5dc", "pages": [["Here is a dog.", "🐶", "grass"], ["The dog is little.", "🐶", "grass"], ["The dog wants a bone.", "🐶 💭 🦴", "grass"], ["Is the bone in the box?", "📦 ❓", "room"], ["The bone is not in the box.", "📦 ✖️", "room"], ["Is the bone in the pot?", "🍲 ❓", "room"], ["It is not in the pot.", "🍲 ✖️", "room"], ["Look! The bone is on the log.", "🦴 🪵", "grass"], ["The dog can hop up.", "🐶 ⤴️ 🪵", "grass"], ["Yes! The dog has the bone.", "🐶 🦴", "sun"], ["The dog naps at home.", "🏠 🐶 💤", "home"]]}];
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let S=Object.assign({mode:'self',reads:{},solo:{}},LS.get('jstory',{}));
+const save=()=>LS.set('jstory',S);
+const $=id=>document.getElementById(id),M=$('M');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let voice=null;
+function pickVoice(){const v=speechSynthesis.getVoices().filter(x=>/^en[-_]US/i.test(x.lang));voice=v.find(x=>/Samantha|Google US English|Aria|Jenny|Allison/i.test(x.name))||v[0]||null}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+let hlT=[];
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}hlT.forEach(clearTimeout);hlT=[]}
+function say(t,r,onb,onend){try{stopSay();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=r||.8;if(onb)u.onboundary=onb;if(onend)u.onend=onend;speechSynthesis.speak(u);return u}catch(e){}}
+const clean=w=>w.replace(/[^A-Za-z']/g,'');
+
+function setMode(m){S.mode=m;save();document.querySelectorAll('#mode .chip').forEach(c=>c.classList.toggle('on',c.dataset.m===m))}
+document.querySelectorAll('#mode .chip').forEach(c=>c.onclick=()=>setMode(c.dataset.m));
+setMode(S.mode);
+
+function shelf(){
+ stopSay();
+ M.innerHTML=`<div class="shelf">${BOOKS.map((b,i)=>{const n=b.pages.reduce((a,p)=>a+p[0].split(/\s+/).length,0);return `<button class="cover" data-i="${i}"><div class="art" style="background:${b.bg}">${b.coverImg?`<img src="${b.coverImg}" alt="">`:b.cover}</div><div class="tx"><b class="en">${esc(b.title)}</b><span>${esc(b.ko)} · ${b.pages.length}쪽 · ${n}단어</span><div class="st">${S.solo[b.id]?'🏅 혼자 술술 읽음':''} ${S.reads[b.id]?`· ${S.reads[b.id]}번 읽음`:'아직 안 읽었어요'}</div></div></button>`}).join('')}</div>
+ <div class="note">모든 문장이 지호가 게임과 워크시트에서 배운 단어(단모음·매직 e·사이트워드)와 소리 나는 대로 읽히는 쉬운 단어(in, on, at, not, has)로만 되어 있어요. 단어 수와 문장 길이는 AR 0.x 수준이에요.<br><b>추천 순서:</b> Jiho and the Red Kite → The Dog and the Bone → Five Mice and a Cake → Tap, Tap, Tap!</div>`;
+ M.querySelectorAll('.cover').forEach(c=>c.onclick=()=>openBook(+c.dataset.i));
+}
+
+function openBook(bi){
+ stopSay();const B=BOOKS[bi];let cur=0;const N=B.pages.length+1;
+ const asked=new Set();
+ M.innerHTML=`<div class="reader"><div class="rtop"><b class="en">${esc(B.title)}</b><button class="x" id="back">책장으로</button></div>
+ <div class="pages" id="pg">${B.pages.map((p,i)=>`<section class="page"><div class="scene ${p[2]}">${p[3]?`<img class="photo" src="${p[3]}" alt="">`:p[1].split(' ').map(e=>`<span>${esc(e)}</span>`).join('')}<span class="pn">${i+1} / ${B.pages.length}</span></div>
+ <div class="text en">${p[0].split(/\s+/).map((w,k)=>`<button data-p="${i}" data-k="${k}">${esc(w)}</button>`).join('')}</div></section>`).join('')}
+ <section class="page"><div class="end" id="end"></div></section></div>
+ <div class="bar"><button class="nav" id="pv" aria-label="이전">‹</button><div class="dots" id="dots">${Array.from({length:N},()=>'<i></i>').join('')}</div><button class="read" id="rd">🔊 읽어 주기</button><button class="nav" id="nx" aria-label="다음">›</button></div></div>`;
+ const pg=$('pg'),pages=[...pg.children];
+ const go=i=>{i=Math.max(0,Math.min(N-1,i));pages[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})};
+ $('pv').onclick=()=>go(cur-1);$('nx').onclick=()=>go(cur+1);
+ $('back').onclick=shelf;
+ document.onkeydown=e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)};
+ const onPage=i=>{
+  if(i===cur&&pages[i].dataset.seen)return;cur=i;pages[i].dataset.seen=1;stopSay();
+  [...$('dots').children].forEach((d,k)=>d.classList.toggle('on',k===i));
+  $('rd').style.visibility=i<B.pages.length?'visible':'hidden';
+  if(i===B.pages.length)return endPage();
+  if(S.mode==='listen')setTimeout(()=>{if(cur===i)readPage(i)},500);
+ };
+ let st=null;pg.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>onPage(Math.round(pg.scrollLeft/pg.clientWidth)),90)});
+ function readPage(i){
+  const btns=[...pages[i].querySelectorAll('.text button')],txt=B.pages[i][0];
+  const starts=[];let pos=0;btns.forEach(b=>{const k=txt.indexOf(b.textContent,pos);starts.push(k);pos=k+b.textContent.length});
+  const clear=()=>btns.forEach(b=>b.classList.remove('h'));
+  let got=false;
+  say(txt,.72,e=>{if(e.name&&e.name!=='word')return;got=true;clear();let k=0;starts.forEach((s,j)=>{if(e.charIndex>=s)k=j});btns[k].classList.add('h')},clear);
+  setTimeout(()=>{if(got)return;btns.forEach((b,j)=>hlT.push(setTimeout(()=>{clear();b.classList.add('h')},j*520)));hlT.push(setTimeout(clear,btns.length*520+300))},400);
+ }
+ $('rd').onclick=()=>readPage(cur);
+ pg.querySelectorAll('.text button').forEach(b=>b.onclick=()=>{b.classList.add('ask');asked.add(clean(b.textContent).toLowerCase());say(clean(b.textContent),.7)});
+ function endPage(){
+  S.reads[B.id]=(S.reads[B.id]||0)+1;save();window.JB&&JB.flag('story');
+  const words=[...new Set(B.pages.flatMap(p=>p[0].split(/\s+/).map(w=>clean(w).toLowerCase())))].filter(Boolean).sort();
+  const nx=BOOKS[(bi+1)%BOOKS.length];
+  $('end').innerHTML=`<div class="stamp">${S.solo[B.id]?'🏅':'⭐'}</div><h2 style="margin:0">The End!</h2>
+  <div class="meta">${S.reads[B.id]}번째 읽었어요 · 이번에 눌러 본 단어 ${asked.size}개</div>
+  ${asked.size?`<div class="meta">다시 볼 단어</div><div class="wl en">${[...asked].map(w=>`<button>${esc(w)}</button>`).join('')}</div>`:'<div class="meta">하나도 안 눌렀어요. 멋져요!</div>'}
+  <button class="hold" id="solo"><i></i><span>엄마 확인: 혼자 술술 읽었어요 (꾹)</span></button>
+  <details style="width:100%;max-width:640px"><summary class="meta" style="cursor:pointer">이 책에 나오는 단어 ${words.length}개 모두 보기</summary><div class="wl en" style="margin-top:8px">${words.map(w=>`<button>${esc(w)}</button>`).join('')}</div></details>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="x" id="again">처음부터 다시</button><button class="x" id="next">다음 책: ${esc(nx.title)}</button></div>`;
+  $('end').querySelectorAll('.wl button').forEach(b=>b.onclick=()=>say(b.textContent,.7));
+  $('again').onclick=()=>{pages.forEach(p=>delete p.dataset.seen);asked.clear();go(0)};
+  $('next').onclick=()=>openBook(BOOKS.indexOf(nx));
+  const h=$('solo');let t=null;
+  h.addEventListener('pointerdown',e=>{e.preventDefault();h.classList.add('go');t=setTimeout(()=>{S.solo[B.id]=1;save();h.querySelector('span').textContent='🏅 금 도장 받았어요!';M.querySelector('.stamp').textContent='🏅'},1300)});
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>h.addEventListener(ev,()=>{h.classList.remove('go');clearTimeout(t)}));
+  h.addEventListener('contextmenu',e=>e.preventDefault());
+ }
+ cur=-1;onPage(0);
+}
+shelf();
+}
+</script>
+</body>
+</html>

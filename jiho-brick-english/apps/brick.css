@@ -1,0 +1,61 @@
+/* 지호 브릭 영어 — 장난감 브릭 테마 (각 앱 위에 덮어쓰기) */
+:root{--brick-red:#d6261e;--brick-blue:#1e6fd9;--brick-green:#2f9e44;--brick-yellow:#f5c518;--brick-base:#e9ecef;
+ --bg:#e4e9e1;--card:#fff;--line:#d6dbd2;--ink:#1b1b1b;--sub:#5f6660;--pri:var(--brick-red);--onpri:#fff;--soft:#e8f1ff;--blue:var(--brick-blue);
+ --sky:#bfe1ff;--grass:#5fb84a;--hill:#4ea23c;color-scheme:light}
+body{font-family:Jua,"Apple SD Gothic Neo",system-ui,sans-serif!important;
+ background-color:#dfe6da!important;
+ background-image:radial-gradient(circle at 50% 45%,rgba(255,255,255,.55) 0 5px,rgba(0,0,0,.07) 5.5px 7px,transparent 7.5px)!important;
+ background-size:22px 22px!important}
+.en,.kb button,.slot,.sent,.text,.look,.word,.answer,.wl span,.wl button{font-family:Andika,"Comic Sans MS",system-ui,sans-serif!important}
+.embed header h1,.embed header .desc{display:none}
+.embed header{padding-top:10px!important}
+header{background:var(--brick-blue)!important;border:0!important;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
+header h1,header .desc{color:#fff!important}
+header .desc{opacity:.85}
+
+/* 브릭 카드: 위쪽 스터드 + 아래 그림자 */
+.card,.reader,.cover{border:0!important;border-radius:10px!important;box-shadow:inset 0 -6px 0 rgba(0,0,0,.08),0 3px 0 rgba(0,0,0,.12)!important;position:relative}
+.card::before,.reader::before{content:"";position:absolute;left:14px;right:14px;top:-7px;height:8px;
+ background:radial-gradient(ellipse at 50% 100%,#fff 0 8px,transparent 8.5px) 0 0/34px 8px repeat-x;filter:drop-shadow(0 -1px 0 rgba(0,0,0,.12));pointer-events:none}
+
+/* 알약 칩 → 1x2 브릭 */
+.chip{border:0!important;border-radius:8px!important;background:#fff!important;color:#1b1b1b!important;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)!important;font-family:Jua,system-ui!important;font-weight:400!important;font-size:16px!important}
+.chip.on{background:var(--brick-yellow)!important;color:#1b1b1b!important}
+
+/* 버튼 */
+.btn,.x,.tl,.sbtn,.read,.hold,.btnw,.btng,.nav,.quit,.say,.seg button{font-family:Jua,system-ui!important;font-weight:400!important;border:0!important;border-radius:10px!important;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18)!important}
+.btn,.x,.tl,.sbtn,.nav,.btng,.quit{background:#fff!important;color:#1b1b1b!important;box-shadow:inset 0 -5px 0 rgba(0,0,0,.12),0 0 0 2px #d6dbd2!important}
+.btn.pri,.read,.hold,.btnw,.say,.seg button.on{background:var(--brick-red)!important;color:#fff!important}
+.btn.good{background:var(--brick-green)!important;color:#fff!important}
+.btn.bad{background:#fff!important;color:var(--brick-red)!important}
+.btn:active,.chip:active,.kb button:active,.opt:active{transform:translateY(3px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)!important}
+
+/* 키보드 = 1x1 브릭 */
+.kb button{border:0!important;background:var(--brick-yellow)!important;color:#1b1b1b!important;border-radius:8px!important;box-shadow:inset 0 -5px 0 rgba(0,0,0,.16)!important}
+.kb button:nth-child(4n+2){background:#fff!important}
+.kb button:nth-child(4n+3){background:#7cc3ff!important}
+.kb button:nth-child(4n){background:#8fd17a!important}
+
+/* 글자 칸 = 빈 브릭 홈 */
+.slot{background:#f3f5f1!important;border:0!important;border-radius:8px!important;box-shadow:inset 0 4px 0 rgba(0,0,0,.08),0 0 0 2px #d6dbd2!important}
+.slot.now{background:#fff6cf!important;box-shadow:inset 0 4px 0 rgba(0,0,0,.06),0 0 0 3px var(--brick-yellow)!important}
+.slot.f{background:#fff!important}
+.slots.win .slot{box-shadow:0 0 0 3px var(--brick-green)!important}
+
+/* 날짜·범위·보기 */
+.day,.set,.opt,.res div,.stats div{border:0!important;border-radius:10px!important;background:#fff!important;box-shadow:inset 0 -5px 0 rgba(0,0,0,.08),0 0 0 2px #d6dbd2!important}
+.day.today,.set.on{box-shadow:inset 0 -5px 0 rgba(0,0,0,.08),0 0 0 3px var(--brick-red)!important}
+.day.done{box-shadow:inset 0 -5px 0 rgba(0,0,0,.08),0 0 0 3px var(--brick-green)!important}
+.steps span{border:0!important;background:#fff;border-radius:6px!important;box-shadow:inset 0 -3px 0 rgba(0,0,0,.1)}
+.steps span.on{background:var(--brick-red)!important;color:#fff!important}
+.note{background:#fff8d6!important;border-left:6px solid var(--brick-yellow)!important}
+
+/* 세계 장면: 잔디 바닥판 스터드 */
+.scene .ground{background-color:var(--grass)!important;background-image:radial-gradient(circle,rgba(255,255,255,.28) 0 4px,rgba(0,0,0,.12) 4.5px 5.5px,transparent 6px)!important;background-size:18px 18px!important}
+.scene .hill1,.scene .hill2{background:var(--hill)!important}
+.scene{border:0!important;box-shadow:0 0 0 3px #fff,0 4px 0 3px rgba(0,0,0,.1)}
+.scene.sky,.scene.fog,.scene.grass,.scene.sun,.scene.room,.scene.magic,.scene.home{background-image:radial-gradient(circle,rgba(255,255,255,.35) 0 4px,transparent 4.5px);background-size:20px 20px}
+.arena{background:#1d3d7a!important;border:0!important;background-image:radial-gradient(circle,rgba(255,255,255,.08) 0 5px,transparent 5.5px)!important;background-size:24px 24px!important}
+.bl{background:var(--brick-yellow)!important;border-radius:10px!important;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)!important;animation-name:float}
+.bl::after{display:none}
+.bl.c2{background:#fff!important}.bl.c3{background:#7cc3ff!important}.bl.c4{background:#8fd17a!important}
