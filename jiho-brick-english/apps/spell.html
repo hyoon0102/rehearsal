@@ -17,6 +17,7 @@ button{font:inherit;color:inherit}button:focus-visible{outline:2px solid var(--b
 <link rel="stylesheet" href="brick.css">
 <script src="brick.js" defer></script>
 <script src="track.js"></script>
+<script src="ko.js"></script>
 <script>if(location.hash==="#embed")document.documentElement.classList.add("embed")</script>
 </head>
 <body>
@@ -130,6 +131,7 @@ input[type=range]{width:100%;accent-color:var(--pri)}
 @keyframes boom{to{transform:scale(1.6);opacity:0}}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .tools{display:flex;justify-content:center;gap:10px}
+.kom{text-align:center;font-size:22px;color:#ffd60a;min-height:32px;font-weight:700}
 .tl{background:#18181b;border:1px solid #2c2c31;color:#ddd;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
 .end{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
 .end .big{font-size:64px;line-height:1.1}
@@ -302,11 +304,12 @@ function draw(){
  A.innerHTML=top+mon+`<div class="q">${P.pic&&it.emo?`<span class="pic">${esc(it.emo)}</span>`:''}<button class="say" id="sy" aria-label="다시 듣기">🔊</button></div>
  <div class="slots" id="sl">${[...it.w].map((c,i)=>`<div class="slot ${i<B.t?'f':''}">${i<B.t?esc(c):''}</div>`).join('')}</div>
  <div class="balloons" id="bs">${B.balls.map(b=>`<button class="bl ${b.col} ${b.gone?'gone':''}" data-k="${b.k}">${esc(b.c)}</button>`).join('')}</div>
- <div class="tools"><button class="tl" id="hn">💡 힌트</button><button class="tl" id="sk">${B.kind==='ta'?'넘기기 (−3초)':'정답 보고 넘어가기'}</button></div>`;
+ <div class="kom" id="kom"></div><div class="tools"><button class="tl" id="ko">🇰🇷 뜻 보기</button><button class="tl" id="hn">💡 힌트</button><button class="tl" id="sk">${B.kind==='ta'?'넘기기 (−3초)':'정답 보고 넘어가기'}</button></div>`;
  $('sy').onclick=()=>say(it.w,.85);
  $('qt').onclick=()=>{stopTimer();setMode(P.mode)};
  $('hn').onclick=()=>{B.hint=true;const nx=B.balls.find(b=>!b.gone&&b.real&&b.c.toLowerCase()===it.w[B.t].toLowerCase());if(nx){const el=A.querySelector(`.bl[data-k="${nx.k}"]`);el.classList.add('glow')}say(it.w,.7)};
  $('sk').onclick=skip;
+ $('ko').onclick=()=>{const k=window.koOf?koOf(it.w):'';$('kom').textContent=k?'뜻: '+k:'뜻: (준비 중)';say(it.w,.8)};
  A.querySelectorAll('.bl').forEach(el=>el.onclick=()=>tap(+el.dataset.k,el));
 }
 function tap(k,el){

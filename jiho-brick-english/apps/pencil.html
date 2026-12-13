@@ -20,6 +20,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button
 <link rel="stylesheet" href="brick.css">
 <script src="brick.js" defer></script>
 <script src="track.js"></script>
+<script src="ko.js"></script>
 <script>if(location.hash==="#embed")document.documentElement.classList.add("embed")</script>
 </head>
 <body>
@@ -253,12 +254,13 @@ function spellStep(st){
   const slots=phase==='look'?'':`<div class="slots en" id="sl">${[...w].map((c,i)=>`<div class="slot ${i<pos?'':i===pos?'now':''}">${i<pos?esc(c):''}</div>`).join('')}</div>`;
   const az='abcdefghijklmnopqrstuvwxyz'.split(''),keys=S.kb==='qwerty'?'qwertyuiopasdfghjklzxcvbnm'.split(''):az;
   const kb=phase==='look'?'':`<div class="msg" id="msg">${msg||''}</div><div class="kb ${lock?'locked':''}" id="kb">${keys.map(c=>`<button data-c="${c}">${c}</button>`).join('')}</div>
-  <div class="tools"><button class="tl" id="sl2">🐢 천천히 듣기</button>${cur.kind==='sight'?'<button class="tl" id="peek">👀 다시 보기 (흐릿해져요)</button>':'<button class="tl" id="hn">💡 첫소리 힌트 (흐릿해져요)</button>'}</div>`;
+  <div class="tools"><button class="tl" id="ko">🇰🇷 뜻 보기</button><button class="tl" id="sl2">🐢 천천히 듣기</button>${cur.kind==='sight'?'<button class="tl" id="peek">👀 다시 보기 (흐릿해져요)</button>':'<button class="tl" id="hn">💡 첫소리 힌트 (흐릿해져요)</button>'}</div>`;
   M.innerHTML=stepBar()+`<div class="card play"><div class="ptop"><span>${esc(F.title)} · ${esc(F.steps[F.si].name)}${cur.review?' · 복습':''}</span>${dots()}</div>
   <div class="target">${tgt}${slots}</div>${kb}</div>`;
   if(phase==='look'){say(w,.8);later(()=>{phase='spell';draw('이제 가리고 써 봐요!');later(()=>say(w,.85),200)},3300);return}
   $('sy').onclick=()=>say(w,.85);
   $('sl2').onclick=()=>say(w,.5);
+  $('ko').onclick=()=>{const k=window.koOf?koOf(w):'';setMsg(k?'뜻: '+k:'뜻: (준비 중)','var(--blue)');say(w,.8)};
   if($('hn'))$('hn').onclick=giveHint;
   if($('peek'))$('peek').onclick=()=>{hint=true;phase='look';draw()};
   M.querySelectorAll('#kb button').forEach(b=>b.onclick=()=>key(b.dataset.c));

@@ -18,6 +18,7 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 <link rel="stylesheet" href="brick.css">
 <script src="brick.js" defer></script>
 <script src="track.js"></script>
+<script src="ko.js"></script>
 <script>if(location.hash==="#embed")document.documentElement.classList.add("embed")</script>
 </head>
 <body>
@@ -338,7 +339,7 @@ function vSpell(it,cb){
  ${paper?(st.show?`<div class="row"><button class="btn bad" id="pn">틀렸어요</button><button class="btn good" id="py">맞았어요 ✓</button></div>`:`<div class="row"><button class="btn pri" id="ps">정답 보기</button></div>`)
  :st.res?`<div class="row"><button class="btn pri big" id="go">다음 →</button></div>`
  :`<div class="kb">${'qwertyuiopasdfghjklzxcvbnm'.split('').map(c=>`<button data-c="${c}">${c}</button>`).join('')}<button class="w2" id="bk">⌫ 지우기</button></div>
- <div class="row"><button class="btn ghost" id="hint">힌트: 첫 글자</button>${cb?'':'<button class="btn ghost" id="pp">공책에 쓰기로 바꾸기</button>'}</div>`}`;
+ <div class="grp" id="kom" style="font-size:20px;color:var(--blue);min-height:30px;text-align:center"></div><div class="row"><button class="btn ghost" id="kob">🇰🇷 뜻 보기</button><button class="btn ghost" id="hint">힌트: 첫 글자</button>${cb?'':'<button class="btn ghost" id="pp">공책에 쓰기로 바꾸기</button>'}</div>`}`;
  $('sp').onclick=()=>say(it.w,.85);if(!st.played){st.played=1;setTimeout(()=>say(it.w,.85),250)}
  const fin=ok=>{record(it.id,ok);cb?cb(ok):next()};
  if(paper){if($('ps'))$('ps').onclick=()=>{st.show=1;vSpell(it,cb)};if($('py')){$('py').onclick=()=>fin(true);$('pn').onclick=()=>fin(false)}return}
@@ -347,6 +348,7 @@ function vSpell(it,cb){
  S.querySelectorAll('.kb [data-c]').forEach(b=>b.onclick=()=>{if(st.t.length<ans.length){st.t+=b.dataset.c;vSpell(it,cb);check()}});
  $('bk').onclick=()=>{st.t=st.t.slice(0,-1);vSpell(it,cb)};
  $('hint').onclick=()=>{if(!st.t){st.t=ans[0];vSpell(it,cb);check()}};
+ $('kob').onclick=()=>{const k=window.koOf?koOf(it.w):'';$('kom').textContent=k?'뜻: '+k:'뜻: (준비 중)';say(it.w,.8)};
  if($('pp'))$('pp').onclick=()=>{st.paper=1;vSpell(it,cb)};
 }
 
